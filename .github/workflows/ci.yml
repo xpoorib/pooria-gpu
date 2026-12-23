@@ -74,6 +74,11 @@ jobs:
         run: tools/ci_run.sh bin/por-gpu test tests/core
       - name: Examples
         run: tools/ci_run.sh make examples
+      - name: Benchmarks
+        if: matrix.device == 'gpu'
+        run: tools/ci_run.sh make bench
+      - name: Package
+        run: tools/ci_run.sh tools/package.sh
 
   integrations:
     name: With POORIA AI, Graphics, Game and Vision

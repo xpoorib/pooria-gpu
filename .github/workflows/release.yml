@@ -1,0 +1,71 @@
+name: Release
+
+# Push a tag such as v0.1.0. The packages are built and tried out first; the
+# release is published only when all of them work.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        include:
+          - { platform: linux-x86_64, os: ubuntu-22.04, shell: bash }       # glibc 2.35
+          - { platform: linux-aarch64, os: ubuntu-22.04-arm, shell: bash }
+          - { platform: macos-aarch64, os: macos-15, shell: bash }
+          - { platform: windows-x86_64, os: windows-2022, shell: "msys2 {0}" }
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - name: Keep line endings
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          install: git make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-python
+      - name: Install a software Vulkan driver
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -yq mesa-vulkan-drivers
+      - run: tools/ci_run.sh make
+      - run: tools/ci_run.sh make test-c DEVICE=${{ runner.os == 'macOS' && 'gpu' || 'software' }}
+        env:
+          POORIA_GPU_REQUIRE: "1"
+      - run: tools/ci_run.sh make test-por
+      - run: tools/ci_run.sh tools/package.sh ${{ github.ref_name }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum *.tar.gz > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" *.tar.gz SHA256SUMS --verify-tag \
+            --title "POORIA GPU $GITHUB_REF_NAME" --notes-file ../docs/RELEASE_NOTES.md

@@ -14,7 +14,7 @@ if ((status)); then
   annotate error "$* failed ($status)
 $(tail -n 40 "$log" | tail -c 3500)"
 else
-  facts=$(grep -E '^(library|device [0-9]|comparing|testing|[0-9]+ checks|bench)' "$log" | tail -c 3500)
+  facts=$(grep -E '^(library|device [0-9]|comparing|testing|[0-9]+ checks|\||packed)' "$log" | tail -c 3500)
   [[ -z $facts ]] || annotate notice "$*
 $facts"
 fi
