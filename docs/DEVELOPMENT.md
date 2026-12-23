@@ -39,7 +39,7 @@ CI runs these on Linux, Windows and macOS, except that Windows has no sanitizers
 1. Set the version in `pooria.json` and in `native/pgpu.h`, and rewrite `docs/RELEASE_NOTES.md`.
 2. Push a tag: `git tag v0.1.0 && git push origin v0.1.0`.
 
-`.github/workflows/release.yml` builds, tests and tries out a package for each system, then publishes them with checksums. `tools/package.sh` makes one locally.
+`.github/workflows/release.yml` builds, tests and tries out a package for each system, then publishes them with checksums. `tools/package.sh` makes one locally. GitHub sometimes has no macOS machine free and gives the job up; choose "Re-run failed jobs" on its page, and the release goes on from there.
 
 The POORIA registry is not used: its packages contain only POORIA source, and these modules need natives.
 

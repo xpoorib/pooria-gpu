@@ -54,7 +54,7 @@ make bench
 ## Worth knowing
 
 - **Numbers are 32-bit on the GPU.** POORIA's `Num` has about 16 digits, a buffer element about 7.
-- **Small jobs are faster on the CPU.** Sending work to a GPU has a fixed cost; run `make bench` to see where it pays off on your machine.
+- **Small jobs are faster on the CPU.** Sending work to a GPU has a fixed cost. On the one GPU measured so far, a wide blur of a full HD image ran 22 times as fast as on one CPU core and a 128 x 128 matrix product much slower. [docs/BENCHMARKS.md](docs/BENCHMARKS.md) has the numbers; `make bench` gives you yours.
 - **Device memory is not garbage collected.** Free buffers, wrap work in `GPU.scope()`, or close the device.
 - **`GPU.open()` never picks a software driver.** It takes a real GPU or the built-in CPU backend, which is faster than an imitation of a GPU.
 
@@ -62,6 +62,7 @@ make bench
 
 - [docs/API.md](docs/API.md): every module, errors and settings
 - [docs/HARDWARE.md](docs/HARDWARE.md): what was tested and what is experimental
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md): GPU against CPU, measured
 - [docs/BACKENDS.md](docs/BACKENDS.md): why WebGPU, compared with OpenCL, Vulkan, CUDA and others
 - [docs/POORIA_KERNELS.md](docs/POORIA_KERNELS.md): what it would take to compile POORIA itself to GPU kernels; not available today
 - [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): how the code is laid out, tests and releases
