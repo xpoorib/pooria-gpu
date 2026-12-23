@@ -21,6 +21,9 @@ rm -f "$stage"/examples/*.ppm
 cp LICENSE "$stage/licenses/pooria-gpu"
 cp third_party/webgpu/LICENSE-wgpu-native-MIT "$stage/licenses/wgpu-native"
 cp third_party/webgpu/LICENSE-webgpu-headers "$stage/licenses/webgpu-headers"
+for file in ${MINGW_PREFIX:+"$MINGW_PREFIX"/share/licenses/*winpthread*/COPYING}; do
+  cp "$file" "$stage/licenses/winpthreads"   # linked into the Windows program
+done
 tar -czf "$stage.tar.gz" -C dist "$name"
 rm -rf "$stage"
 
@@ -29,7 +32,13 @@ trial=$(mktemp -d)
 trap 'rm -rf "$trial"' EXIT
 tar -xzf "$stage.tar.gz" -C "$trial"
 path=$PATH
-case $platform in windows-*) path=/usr/bin:$(cygpath "$SYSTEMROOT")/system32 ;; esac
+if [[ $platform == windows-* ]]; then
+  if ldd bin/por-gpu.exe | grep -i "$MINGW_PREFIX"; then
+    echo "por-gpu.exe needs the libraries above, which are not part of Windows" >&2
+    exit 1
+  fi
+  path=/usr/bin:$(cygpath "$SYSTEMROOT")/system32
+fi
 (cd "$trial/$name" && env -u POORIA_GPU_LIBRARY PATH="$path" ./por-gpu run examples/matrix.por)
 (cd "$trial/$name" && env -u POORIA_GPU_LIBRARY PATH="$path" ./por-gpu run examples/devices.por)
 echo "packed $stage.tar.gz"

@@ -18,6 +18,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { platform: linux-x86_64, os: ubuntu-22.04, shell: bash }       # glibc 2.35

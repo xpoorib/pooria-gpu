@@ -54,7 +54,8 @@ with_make() { # name
   case $(uname -s) in
     Linux) flags+=(LDFLAGS="-lm -ldl ${EXTRA_CFLAGS:-}") ;;
     Darwin) flags+=(LDFLAGS="-lm ${EXTRA_CFLAGS:-}") ;;
-  esac # on Windows the language's Makefile knows the libraries
+    *) export LDFLAGS=-static ;; # its Makefile adds the libraries; no MinGW DLLs to ship
+  esac
   make -C "$work" -j"$jobs" por "${flags[@]}" >"$work/build.log" 2>&1 || { cat "$work/build.log" >&2; exit 1; }
   if grep -A3 'src/pgpu_.*warning' "$work/build.log" >&2; then
     echo "warnings in the GPU sources" >&2
