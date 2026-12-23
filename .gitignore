@@ -1,0 +1,7 @@
+.build/
+bin/
+dist/
+.venv/
+*.o
+*.ppm
+__pycache__/

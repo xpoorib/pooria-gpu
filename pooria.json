@@ -1,0 +1,10 @@
+{
+  "name": "gpu",
+  "version": "0.1.0",
+  "description": "POORIA GPU: compute on any graphics card through Vulkan, Metal or Direct3D 12, with a CPU fallback. Buffers, vector and matrix arithmetic, reductions, image filters and WGSL kernels.",
+  "license": "MIT",
+  "repository": "https://github.com/xpoorib/pooria-gpu",
+  "main": "src/GPU.por",
+  "pooria": ">=0.1.0",
+  "keywords": ["gpu", "compute", "webgpu", "vulkan", "metal", "direct3d", "matrix", "image", "wgsl"]
+}
