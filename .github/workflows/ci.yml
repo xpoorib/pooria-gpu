@@ -48,26 +48,26 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -yq mesa-vulkan-drivers
 
       - name: Build
-        run: make
+        run: tools/ci_run.sh make
       - name: Generated kernels are up to date
         run: git diff --exit-code native/pgpu_kernels.h
       - name: C tests, CPU against GPU
-        run: make test-c DEVICE=${{ matrix.device }}
+        run: tools/ci_run.sh make test-c DEVICE=${{ matrix.device }}
       - name: C tests with sanitizers
         if: runner.os != 'Windows'   # MinGW has none
         env:
-          ASAN_OPTIONS: detect_leaks=0   # drivers leak; Linux checks our own below
-        run: make test-asan DEVICE=${{ matrix.device }}
+          ASAN_OPTIONS: detect_leaks=0   # drivers leak; the next step looks for ours
+        run: tools/ci_run.sh make test-asan DEVICE=${{ matrix.device }}
       - name: Leaks on the CPU backend
         if: runner.os == 'Linux'
         env:
           POORIA_GPU_DISABLE: "1"
           POORIA_GPU_REQUIRE: "0"
           ASAN_OPTIONS: detect_leaks=1
-        run: .build/test_core_asan
+        run: tools/ci_run.sh .build/test_core_asan
       - name: POORIA tests
-        run: make test-por
+        run: tools/ci_run.sh make test-por
       - name: POORIA tests without a GPU
         env:
           POORIA_GPU_DISABLE: "1"
-        run: bin/por-gpu test
+        run: tools/ci_run.sh bin/por-gpu test

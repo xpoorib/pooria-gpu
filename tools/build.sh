@@ -44,13 +44,13 @@ cp src/*.por "$work/lib/"
 python3 tools/patch_language.py "$work"
 
 exe=
-libs=-lm
+flags=(CFLAGS="-std=c11 -Wall -Wextra -O2 -g -Isrc ${EXTRA_CFLAGS:-}")
 case $(uname -s) in
-  MINGW* | MSYS* | CYGWIN*) exe=.exe ;;
-  Linux) libs="-lm -ldl" ;;
+  MINGW* | MSYS* | CYGWIN*) exe=.exe ;; # the language's Makefile has the libraries
+  Linux) flags+=(LDFLAGS="-lm -ldl ${EXTRA_CFLAGS:-}") ;;
+  *) flags+=(LDFLAGS="-lm ${EXTRA_CFLAGS:-}") ;;
 esac
-make -C "$work" -j"$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)" por \
-  CFLAGS="-std=c11 -Wall -Wextra -O2 -g -Isrc ${EXTRA_CFLAGS:-}" ${exe:-LDFLAGS="$libs ${EXTRA_CFLAGS:-}"} >"$work/build.log" 2>&1 ||
+make -C "$work" -j"$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)" por "${flags[@]}" >"$work/build.log" 2>&1 ||
   { cat "$work/build.log" >&2; exit 1; }
 if grep -A3 'src/pgpu_.*warning' "$work/build.log" >&2; then echo "warnings in the GPU sources" >&2; exit 1; fi
 cp "$work/por$exe" "bin/$name$exe.new"
