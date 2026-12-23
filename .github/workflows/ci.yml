@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Runners have no graphics card. Linux and Windows use software
+          # drivers; macOS runners pass Metal through from the host's GPU.
+          - { name: "Linux, Vulkan (Mesa lavapipe)", os: ubuntu-24.04, shell: bash, device: software }
+          - { name: "Windows, Direct3D 12 (WARP)", os: windows-2022, shell: "msys2 {0}", device: software }
+          - { name: "macOS arm64, Metal", os: macos-15, shell: bash, device: gpu }
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    env:
+      POORIA_GPU_REQUIRE: "1"   # a missing device is a failure, not a skip
+      POORIA_GPU_DEVICE: ${{ matrix.device }}
+    steps:
+      - name: Keep line endings
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          install: git make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-python
+      - name: Install a software Vulkan driver
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -yq mesa-vulkan-drivers
+
+      - name: Build
+        run: make
+      - name: Generated kernels are up to date
+        run: git diff --exit-code native/pgpu_kernels.h
+      - name: C tests, CPU against GPU
+        run: make test-c DEVICE=${{ matrix.device }}
+      - name: C tests with sanitizers
+        if: runner.os != 'Windows'   # MinGW has none
+        env:
+          ASAN_OPTIONS: detect_leaks=0   # drivers leak; Linux checks our own below
+        run: make test-asan DEVICE=${{ matrix.device }}
+      - name: Leaks on the CPU backend
+        if: runner.os == 'Linux'
+        env:
+          POORIA_GPU_DISABLE: "1"
+          POORIA_GPU_REQUIRE: "0"
+          ASAN_OPTIONS: detect_leaks=1
+        run: .build/test_core_asan
+      - name: POORIA tests
+        run: make test-por
+      - name: POORIA tests without a GPU
+        env:
+          POORIA_GPU_DISABLE: "1"
+        run: bin/por-gpu test
