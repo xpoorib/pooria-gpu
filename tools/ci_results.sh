@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prints what the last CI run on this branch reported (needs gh).
+# Prints what the last CI run on this branch, or the run given, reported.
 set -euo pipefail
 repo=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 run=${1:-$(gh run list --branch "$(git branch --show-current)" --workflow ci.yml --limit 1 --json databaseId -q '.[0].databaseId')}
