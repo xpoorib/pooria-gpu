@@ -1,0 +1,6 @@
+# The revisions the integrations are built and tested with.
+LANGUAGE_REF=b52ee819d0db11346a1edef8ec707cb721896152
+GRAPHICS_REF=90622d13a0f2f55587d31cf3b8ee76dcb672c0b8
+AI_REF=4210ae644bd83eebb37e0b8420d1058ff3f6da1d
+GAME_REF=d12de3d9e1eeee6eec93c7adcaa83b7de07daf5e
+VISION_REF=2cb55c4838b151a675d0e44763e7185e07c27946

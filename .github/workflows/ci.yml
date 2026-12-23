@@ -70,4 +70,22 @@ jobs:
       - name: POORIA tests without a GPU
         env:
           POORIA_GPU_DISABLE: "1"
-        run: tools/ci_run.sh bin/por-gpu test
+          POORIA_GPU_DEVICE: auto
+        run: tools/ci_run.sh bin/por-gpu test tests/core
+      - name: Examples
+        run: tools/ci_run.sh make examples
+
+  integrations:
+    name: With POORIA AI, Graphics, Game and Vision
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      POORIA_GPU_DEVICE: software
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install a software Vulkan driver
+        run: sudo apt-get update -q && sudo apt-get install -yq mesa-vulkan-drivers
+      - name: Install what POORIA Vision needs
+        run: python3 -m venv .venv && .venv/bin/pip install -q numpy opencv-contrib-python-headless onnxruntime
+      - name: Build and test
+        run: tools/ci_run.sh make all integrations POORIA_VISION_PYTHON=$PWD/.venv/bin/python

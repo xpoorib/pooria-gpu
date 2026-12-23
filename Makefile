@@ -1,8 +1,9 @@
 # make            bin/por-gpu and the WebGPU library
 # make test       C tests, sanitizers and POORIA tests on every device found
 # make examples   run the examples
+# make integrations   build and test with POORIA AI, Graphics, Game and Vision
 # make bench      CPU against GPU
-.PHONY: all build test test-c test-asan test-por examples bench clean
+.PHONY: all build test test-c test-asan test-por examples integrations bench clean
 CC ?= gcc
 CORE = native/pgpu_core.c native/pgpu_ops.c native/pgpu_cpu.c native/pgpu_webgpu.c
 FLAGS = -std=c11 -Wall -Wextra -Werror -g -Inative -Ithird_party/webgpu
@@ -35,7 +36,7 @@ test-asan: .build/test_core_asan
 	.build/test_core_asan $(DEVICE)
 
 test-por:
-	bin/por-gpu test
+	bin/por-gpu test tests/core
 
 examples:
 	bin/por-gpu run examples/devices.por
@@ -43,6 +44,18 @@ examples:
 	bin/por-gpu run examples/image.por
 	bin/por-gpu run examples/parallel.por
 	bin/por-gpu run examples/kernel.por
+
+# Vision runs OpenCV in Python: POORIA_VISION_PYTHON names one that has numpy,
+# opencv-contrib-python-headless and onnxruntime.
+integrations: export POORIA_VISION_PYTHON ?= python3
+integrations: export POORIA_VISION_BACKEND = $(CURDIR)/.build/pooria-vision/backend
+integrations:
+	tools/build.sh full
+	bin/por-gpu-full run tests/full/full_test.por
+	tools/build.sh game -DPG_NULL_WINDOW=ON
+	bin/pooria-game-gpu run tests/game/game_test.por
+	tools/build.sh vision
+	bin/pooria-vision-gpu run tests/vision/vision_test.por
 
 bench:
 	bin/por-gpu run bench/bench.por
