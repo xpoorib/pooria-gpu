@@ -114,7 +114,7 @@ Times come from the GPU where the driver supports it; the first line says `gpu t
 | [Vision](https://github.com/xpoorib/pooria-vision) | `GPUVision` | `upload`, `download` | OpenCV: identical box blur away from the edges. Goes through a temporary file, so not for video |
 | [Game](https://github.com/xpoorib/pooria-game) | `GPUGame` | `burst`, `update`, `positions`, `alive`: particles by the ten thousand | `Particles.update`: within 0.0004 pixels after 60 steps |
 
-`tools/build.sh full`, `game` and `vision` build the command lines that contain both sides. The other projects are used as they are, at the revisions in `integrations/versions.sh`.
+`tools/build.sh full`, `game` and `vision` build the command lines that contain both sides. The other projects are used as they are, at the revisions in `integrations/versions.sh`. This has been tested on Linux only.
 
 ## Errors
 

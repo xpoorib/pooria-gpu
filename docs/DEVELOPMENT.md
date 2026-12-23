@@ -32,7 +32,7 @@
 
 `DEVICE` is a choice of `GPU.open_as()`. Without a GPU, a software driver runs the GPU path: `mesa-vulkan-drivers` on Linux; Windows has one built in. `POORIA_GPU_REQUIRE=1` makes a missing device an error, which CI uses.
 
-CI runs all of it on Linux, Windows and macOS and puts the tested devices on the summary page. `tools/ci_results.sh` prints that page.
+CI runs these on Linux, Windows and macOS, except that Windows has no sanitizers and the integrations are tested on Linux only. It puts the tested devices on the summary page. `tools/ci_results.sh` prints that page.
 
 ## Releasing
 
