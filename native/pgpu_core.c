@@ -51,6 +51,7 @@ const char *pgpu_evidence(const pgpu_info *info) {
   if (info->kind == PGPU_KIND_SOFTWARE &&
       (!strcmp(info->api, "vulkan") || !strcmp(info->api, "d3d12")))
     return "software-tested";
+  if (info->kind == PGPU_KIND_VIRTUAL && !strcmp(info->api, "metal")) return "virtual-tested";
   return "experimental";
 }
 

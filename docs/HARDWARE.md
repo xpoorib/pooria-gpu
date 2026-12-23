@@ -6,11 +6,10 @@
 | --- | --- |
 | `reference` | the CPU backend that the others are compared with |
 | `software-tested` | the test suite passes on a software driver of this API; a real card of this API uses the same code here, but its own driver |
+| `virtual-tested` | the test suite passes in a virtual machine whose virtual GPU hands the work to a physical one |
 | `experimental` | not covered by tests |
 
-A `hardware-tested` label will follow when the suite has passed on a physical GPU. **None has been tested yet.**
-
-A physical GPU is always labelled `experimental`, whatever its API.
+A graphics card in your own machine is labelled `experimental` today, whatever its API: **the suite has not been run on one directly.** A `hardware-tested` label will follow when it has.
 
 ## Results
 
@@ -20,8 +19,8 @@ A physical GPU is always labelled `experimental`, whatever its API.
 | Mesa lavapipe (llvmpipe, Mesa 25.2.8) | Vulkan | software | GitHub Actions, Ubuntu 24.04 | 904 checks pass |
 | Microsoft WARP (Basic Render Driver) | Direct3D 12 | software | GitHub Actions, Windows Server 2022 | 904 checks pass |
 | Google SwiftShader | Vulkan | software | by hand, Debian 12 | 904 checks pass |
-@METAL@
-| Intel, AMD, NVIDIA and other cards | Vulkan, Direct3D 12 | hardware | | not tested |
+| Apple Paravirtual device | Metal | virtual, on an Apple silicon GPU | GitHub Actions, macOS 15 arm64 | 904 checks pass |
+| Intel, AMD, NVIDIA and Apple GPUs, directly | Vulkan, Direct3D 12, Metal | hardware | | not tested |
 | any | OpenGL | | | not tested, and only used with `POORIA_GPU_API=gl` |
 
 The checks run every operation on the CPU reference and on the device with the same input and compare the results. On SwiftShader these are the largest differences:

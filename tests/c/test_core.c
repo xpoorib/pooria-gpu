@@ -482,7 +482,7 @@ int main(int argc, char **argv) {
     return failures > 0 || (must && *must == '1');
   }
   printf("comparing with: %s (%s, %s)\n", pgpu_device_info(gpu)->name, pgpu_device_info(gpu)->api,
-         pgpu_is_hardware(pgpu_device_info(gpu)) ? "hardware" : "software");
+         pgpu_kind_name(pgpu_device_info(gpu)->kind));
   by_hand(gpu);
   lifecycle(gpu);
   kernels(gpu);

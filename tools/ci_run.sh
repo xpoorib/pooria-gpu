@@ -6,9 +6,10 @@ log=$(mktemp)
 "$@" 2>&1 | tee "$log"
 status=${PIPESTATUS[0]}
 annotate() { # level, text
-  local text=${2//'%'/'%25'}
+  local text percent=%25 newline=%0A   # as variables: macOS has bash 3.2
+  text=${2//%/$percent}
   text=${text//$'\r'/}
-  printf '::%s::%s\n' "$1" "${text//$'\n'/'%0A'}"
+  printf '::%s::%s\n' "$1" "${text//$'\n'/$newline}"
 }
 if ((status)); then
   annotate error "$* failed ($status)

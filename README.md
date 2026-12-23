@@ -17,7 +17,7 @@ print(GPU.greatest(c.data)).                            # waits for the result
 GPU.close(gpu).                                         # frees everything
 ```
 
-> **What has been tested.** Every operation is compared with a CPU reference on two software drivers, Mesa lavapipe (Vulkan) and Microsoft WARP (Direct3D 12). No physical graphics card has been tested yet. [docs/HARDWARE.md](docs/HARDWARE.md) has the details and says how to report results from yours.
+> **What has been tested.** Every operation is compared with a CPU reference on Mesa lavapipe (Vulkan) and Microsoft WARP (Direct3D 12), which are software drivers, and on the virtual Metal GPU of a macOS machine at GitHub. It has not been run directly on a graphics card yet, Intel, AMD or NVIDIA. [docs/HARDWARE.md](docs/HARDWARE.md) has the details and says how to report results from yours.
 
 ## Getting it
 
