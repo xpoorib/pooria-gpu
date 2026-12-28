@@ -1,6 +1,6 @@
 # GPUAI against POORIA AI and GPUGraphics against POORIA Graphics, on every
 # device. Needs `tools/build.sh full`; run with
-# `bin/por-gpu-full run tests/full/full_test.por`.
+# `bin/por-gpu-full run tests/full/full_test.pooria`.
 use GPU.
 use GPUImage.
 use GPUGraphics.

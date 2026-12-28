@@ -1,5 +1,5 @@
 # GPUGame against the Particles module of POORIA Game, on every device. Needs
-# `tools/build.sh game`; run with `bin/pooria-game-gpu run tests/game/game_test.por`.
+# `tools/build.sh game`; run with `bin/pooria-game-gpu run tests/game/game_test.pooria`.
 use GPU.
 use GPUGame.
 use Particles.

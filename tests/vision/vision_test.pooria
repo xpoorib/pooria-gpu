@@ -1,6 +1,6 @@
 # GPUVision against POORIA Vision (OpenCV), on every device. Needs
 # `tools/build.sh vision` and Vision's Python packages; run with
-# `bin/pooria-vision-gpu run tests/vision/vision_test.por`.
+# `bin/pooria-vision-gpu run tests/vision/vision_test.pooria`.
 use GPU.
 use GPUImage.
 use GPUVision.

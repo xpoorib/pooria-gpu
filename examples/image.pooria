@@ -1,7 +1,7 @@
 # Image processing: draws a test picture, blurs it, finds its edges and halves
 # it, and checks every step against the CPU backend.
 #
-#   bin/por-gpu run examples/image.por            # writes examples/*.ppm
+#   bin/por-gpu run examples/image.pooria            # writes examples/*.ppm
 use GPU.
 use GPUImage.
 use Collections.
