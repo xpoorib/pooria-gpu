@@ -1,6 +1,6 @@
 # The POORIA API
 
-All modules are built into `por-gpu`; `use GPU.` is enough. The comments in `src/*.por` say more about single functions, and `examples/` has complete programs.
+All modules are built into `por-gpu`; `use GPU.` is enough. The comments in `src/*.pooria` say more about single functions, and `examples/` has complete programs.
 
 - [Devices](#devices)
 - [Buffers](#buffers)
@@ -92,7 +92,7 @@ let kernel be GPUKernel.make_with_fallback(gpu, "double", source, in_pooria).
 GPUKernel.run(kernel, [x, y], "fu", [2.0, x.length], GPUKernel.groups(x.length, 64)).
 ```
 
-`"fu"` says that the parameters are an f32 and a u32. The last number is how many workgroups to run. A mistake in the shader raises `gpu.kernel` with the compiler's message and line. The CPU backend cannot run WGSL, so it calls `in_pooria(buffers, params)`; without a fallback, `GPUKernel.make` raises `gpu.unsupported` there. `examples/kernel.por` shows both versions of the Game of Life.
+`"fu"` says that the parameters are an f32 and a u32. The last number is how many workgroups to run. A mistake in the shader raises `gpu.kernel` with the compiler's message and line. The CPU backend cannot run WGSL, so it calls `in_pooria(buffers, params)`; without a fallback, `GPUKernel.make` raises `gpu.unsupported` there. `examples/kernel.pooria` shows both versions of the Game of Life.
 
 ## GPUProfiler
 

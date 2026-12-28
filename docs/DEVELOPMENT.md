@@ -10,7 +10,7 @@
 | `native/pgpu_cpu.c` | the CPU backend: the fallback, and what the tests compare with |
 | `native/pgpu_native.c` | the native functions behind the POORIA modules |
 | `kernels/*.wgsl` | the built-in operations; `tools/embed_kernels.py` turns them into `native/pgpu_kernels.h` |
-| `src/*.por` | the POORIA modules |
+| `src/*.pooria` | the POORIA modules |
 | `integrations/` | what is needed only together with another POORIA project |
 
 `tools/build.sh` clones pooria-language at a fixed revision, adds our natives and modules, and builds it. Nothing in the other projects is changed.

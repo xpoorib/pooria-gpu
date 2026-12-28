@@ -44,11 +44,11 @@ with_make() { # name
     checkout pooria-graphics "$GRAPHICS_REF" "$graphics"
     checkout pooria-ai "$AI_REF" "$ai"
     cp "$graphics"/native/*.[ch] "$work/src/"
-    cp "$graphics"/src/*.por "$ai/src/AI.por" integrations/graphics/GPUGraphics.por "$work/lib/"
+    cp "$graphics"/src/*.pooria "$ai/src/AI.pooria" integrations/graphics/GPUGraphics.pooria "$work/lib/"
     python3 "$graphics/tools/patch_language.py" "$work"
   fi
   cp native/*.[ch] third_party/webgpu/*.h "$work/src/"
-  cp src/*.por "$work/lib/"
+  cp src/*.pooria "$work/lib/"
   python3 tools/patch_language.py "$work"
   local flags=(CFLAGS="-std=c11 -Wall -Wextra -O2 -g -Isrc ${EXTRA_CFLAGS:-}")
   case $(uname -s) in
@@ -68,10 +68,10 @@ with_cmake() { # name, revision, cmake arguments
   local name=$1 work=$root/.build/$1
   checkout "$name" "$2" "$work"
   shift 2
-  cp src/*.por "$work/modules/"
+  cp src/*.pooria "$work/modules/"
   if [[ $name == pooria-vision ]]; then
     checkout pooria-language "$LANGUAGE_REF" "$work/third_party/pooria-language"
-    cp integrations/vision/GPUVision.por "$work/modules/"
+    cp integrations/vision/GPUVision.pooria "$work/modules/"
   fi
   cmake -S "$work" -B "$work/build" -DPGPU_ROOT="$root" \
     -DCMAKE_PROJECT_"${name/-/_}"_INCLUDE="$root/integrations/cmake/pooria_gpu.cmake" "$@" >/dev/null

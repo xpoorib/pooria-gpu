@@ -39,11 +39,11 @@ test-por:
 	bin/por-gpu test tests/core
 
 examples:
-	bin/por-gpu run examples/devices.por
-	bin/por-gpu run examples/matrix.por
-	bin/por-gpu run examples/image.por
-	bin/por-gpu run examples/parallel.por
-	bin/por-gpu run examples/kernel.por
+	bin/por-gpu run examples/devices.pooria
+	bin/por-gpu run examples/matrix.pooria
+	bin/por-gpu run examples/image.pooria
+	bin/por-gpu run examples/parallel.pooria
+	bin/por-gpu run examples/kernel.pooria
 
 # Vision runs OpenCV in Python: POORIA_VISION_PYTHON names one that has numpy,
 # opencv-contrib-python-headless and onnxruntime.
@@ -51,14 +51,14 @@ integrations: export POORIA_VISION_PYTHON ?= python3
 integrations: export POORIA_VISION_BACKEND = $(CURDIR)/.build/pooria-vision/backend
 integrations:
 	tools/build.sh full
-	bin/por-gpu-full run tests/full/full_test.por
+	bin/por-gpu-full run tests/full/full_test.pooria
 	tools/build.sh game -DPG_NULL_WINDOW=ON
-	bin/pooria-game-gpu run tests/game/game_test.por
+	bin/pooria-game-gpu run tests/game/game_test.pooria
 	tools/build.sh vision
-	bin/pooria-vision-gpu run tests/vision/vision_test.por
+	bin/pooria-vision-gpu run tests/vision/vision_test.pooria
 
 bench:
-	bin/por-gpu run bench/bench.por
+	bin/por-gpu run bench/bench.pooria
 
 clean:
 	rm -rf .build bin dist

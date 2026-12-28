@@ -39,6 +39,6 @@ if [[ $platform == windows-* ]]; then
   fi
   path=/usr/bin:$(cygpath "$SYSTEMROOT")/system32
 fi
-(cd "$trial/$name" && env -u POORIA_GPU_LIBRARY PATH="$path" ./por-gpu run examples/matrix.por)
-(cd "$trial/$name" && env -u POORIA_GPU_LIBRARY PATH="$path" ./por-gpu run examples/devices.por)
+(cd "$trial/$name" && env -u POORIA_GPU_LIBRARY PATH="$path" ./por-gpu run examples/matrix.pooria)
+(cd "$trial/$name" && env -u POORIA_GPU_LIBRARY PATH="$path" ./por-gpu run examples/devices.pooria)
 echo "packed $stage.tar.gz"

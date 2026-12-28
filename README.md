@@ -32,7 +32,7 @@ make test            # compares every device found with the CPU reference
 make bench
 ```
 
-`bin/por-gpu run examples/devices.por` lists the devices it finds. If your GPU is missing, install the vendor's current driver; on Linux that is usually the `mesa-vulkan-drivers` package.
+`bin/por-gpu run examples/devices.pooria` lists the devices it finds. If your GPU is missing, install the vendor's current driver; on Linux that is usually the `mesa-vulkan-drivers` package.
 
 ## Modules
 
